@@ -96,6 +96,13 @@
   /* FAQ */
   .faq { padding: 0 20px; margin-top: 44px; }
   .faq .eyebrow { text-align: center; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+  /* NOSSOS REGISTROS */
+  .gallery { margin: 44px 20px 0; padding: 32px 20px 36px; background: #ecdfc6; border-radius: 20px; }
+  .gallery .eyebrow { text-align: center; font-size: 15px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 320px; margin: 0 auto; }
+  .gallery-grid figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 9/16; background: #efe9e0; }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .gallery-grid video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .faq h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1.12; color: var(--brown); text-align: center; margin-bottom: 22px; }
   .faq-item { border-top: 1px solid var(--line); }
   .faq-item:last-of-type { border-bottom: 1px solid var(--line); }
@@ -126,6 +133,20 @@
     <p>O nosso trabalho consiste na cobertura desse grande dia através de fotos e vídeos produzidos ao longo do evento, acompanhando os acontecimentos de forma natural, sem interferir na experiência dos noivos.</p>
     <p>Mais do que registrar momentos isolados, organizamos esse conteúdo para criar uma narrativa com começo, meio e fim. Os stories fazem sentido enquanto o dia acontece, mas também permanecem como uma lembrança viva para ser revisitada depois.</p>
     <p>É um registro espontâneo, documental e leve, pensado para mostrar não apenas o que aconteceu, mas também como aquele dia foi vivido.</p>
+  </div>
+
+  <div class="gallery reveal">
+    <p class="eyebrow">Nossos registros</p>
+    <div class="gallery-grid">
+      <figure><img src="galeria-foto-1.jpg" alt="Noivos abraçados no gramado à noite" loading="lazy"></figure>
+      <figure><img src="galeria-foto-2.jpg" alt="Noivo beijando a testa da noiva" loading="lazy"></figure>
+      <figure><img src="galeria-foto-3.jpg" alt="Noivos posando com buquê" loading="lazy"></figure>
+      <figure><img src="galeria-foto-4.jpg" alt="Detalhe da aliança na mão da noiva" loading="lazy"></figure>
+      <figure><video src="galeria-video-1.mp4" poster="galeria-poster-1.jpg" preload="none" controls playsinline loop></video></figure>
+      <figure><video src="galeria-video-2.mp4" poster="galeria-poster-2.jpg" preload="none" controls playsinline loop></video></figure>
+      <figure><video src="galeria-video-3.mp4" poster="galeria-poster-3.jpg" preload="none" controls playsinline loop></video></figure>
+      <figure><video src="galeria-video-4.mp4" poster="galeria-poster-4.jpg" preload="none" controls playsinline loop></video></figure>
+    </div>
   </div>
 
   <div class="faq reveal">
