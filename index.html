@@ -103,6 +103,7 @@
   .gallery-grid figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 9/16; background: #e0dbd3; }
   .gallery-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .gallery-grid video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; background: #e0dbd3; }
+  .gallery-grid video.claro { filter: brightness(1.18) contrast(1.05) saturate(1.08); }
   .faq h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1.12; color: var(--brown); text-align: center; margin-bottom: 22px; }
   .faq-item { border-top: 1px solid var(--line); }
   .faq-item:last-of-type { border-bottom: 1px solid var(--line); }
@@ -142,8 +143,8 @@
       <figure><img src="galeria-foto-2.jpg" alt="Noivo beijando a testa da noiva" loading="lazy"></figure>
       <figure><img src="galeria-foto-3.jpg" alt="Noivos posando com buquê" loading="lazy"></figure>
       <figure><img src="galeria-foto-4.jpg" alt="Detalhe da aliança na mão da noiva" loading="lazy"></figure>
-      <figure><video src="galeria-video-1.mp4" poster="galeria-poster-1.jpg" preload="auto" muted loop playsinline controls></video></figure>
-      <figure><video src="galeria-video-2.mp4" poster="galeria-poster-2.jpg" preload="auto" muted loop playsinline controls></video></figure>
+      <figure><video class="claro" src="galeria-video-1.mp4" poster="galeria-poster-1.jpg" preload="auto" muted loop playsinline controls></video></figure>
+      <figure><video class="claro" data-fim="8.8" src="galeria-video-2.mp4" poster="galeria-poster-2.jpg" preload="auto" muted loop playsinline controls></video></figure>
       <figure><video src="galeria-video-3.mp4" poster="galeria-poster-3.jpg" preload="auto" muted loop playsinline controls></video></figure>
       <figure><video src="galeria-video-4.mp4" poster="galeria-poster-4.jpg" preload="auto" muted loop playsinline controls></video></figure>
     </div>
@@ -237,6 +238,12 @@
         }, { threshold: 0.25 });
         vio.observe(v);
       } else { play(); }
+      if (v.dataset.fim) {
+        var fim = parseFloat(v.dataset.fim);
+        v.addEventListener('timeupdate', function () {
+          if (v.currentTime >= fim) { v.currentTime = 0; }
+        });
+      }
     });
   })();
 </script>
