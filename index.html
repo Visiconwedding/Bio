@@ -112,6 +112,14 @@
   .gallery-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .gallery-grid video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; background: #e0dbd3; }
   .gallery-grid video.claro { filter: brightness(1.18) contrast(1.05) saturate(1.08); }
+  /* DEPOIMENTOS */
+  .testimonials { margin: 44px 0 0; padding: 32px 20px 36px; background: #e8e4de; }
+  .testimonials .eyebrow { text-align: center; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+  .testimonial-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .testimonial-track::-webkit-scrollbar { display: none; }
+  .testimonial { flex: 0 0 80%; scroll-snap-align: start; background: #fbf9f6; border: 1px solid #d8c9b8; border-radius: 0; padding: 26px 22px; }
+  .testimonial p { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; line-height: 1.45; color: var(--brown); }
+  .testimonial footer { margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .faq h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1.12; color: var(--brown); text-align: center; margin-bottom: 22px; }
   .faq-item { border-top: 1px solid var(--line); }
   .faq-item:last-of-type { border-bottom: 1px solid var(--line); }
@@ -166,6 +174,24 @@
       <li>Recepção</li>
       <li>Festa</li>
     </ul>
+  </div>
+
+  <div class="testimonials reveal">
+    <p class="eyebrow">Depoimentos reais</p>
+    <div class="testimonial-track">
+      <blockquote class="testimonial">
+        <p>“Vocês são incríveis! E ter escolhido vocês para fazer parte do melhor dia de nossas vidas, foi um presente de Deus ❤️ Que Jesus multiplique incontáveis vezes na vida pessoal e profissional de vocês! 🙌”</p>
+        <footer>Maria Fernanda &amp; Hofni</footer>
+      </blockquote>
+      <blockquote class="testimonial">
+        <p>“O diamante mais lindo de todos 😍❤️ @visicon_wedding parabéns pelo trabalho, ficou tudo lindo 🙏❤️”</p>
+        <footer>Hofni Eloy</footer>
+      </blockquote>
+      <blockquote class="testimonial">
+        <p>“Estou sem palavras 😍👏”</p>
+        <footer>Maria Fernanda</footer>
+      </blockquote>
+    </div>
   </div>
 
   <div class="faq reveal">
