@@ -114,10 +114,10 @@
   .gallery-grid video.claro { filter: brightness(1.18) contrast(1.05) saturate(1.08); }
   /* DEPOIMENTOS */
   .testimonials { margin: 44px 0 0; padding: 36px 0 40px; background: #fbf9f6; }
-  .testimonial-track { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 24px; }
+  .testimonial-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0; scroll-snap-type: x mandatory; }
   .testimonial-track::-webkit-scrollbar { display: none; }
   .testimonials .eyebrow { text-align: center; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-bottom: 30px; }
-  .testimonial { flex: 0 0 100%; scroll-snap-align: start; text-align: center; padding: 6px 4px 10px; margin: 0; }
+  .testimonial { flex: 0 0 100%; width: 100%; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; text-align: center; padding: 6px 28px 10px; margin: 0; }
   .testimonial img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 20px; }
   .testimonial .name { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; color: #55504b; line-height: 1.2; }
   .testimonial .handle { font-family: 'Special Elite', monospace; font-size: 14px; color: var(--muted); margin: 10px 0 18px; }
