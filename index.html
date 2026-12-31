@@ -291,5 +291,28 @@
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 <script data-goatcounter="https://visiconwedding.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- atualizacao 30dez -->
+<script>
+(function(){
+  var track=document.querySelector('.testimonial-track');
+  if(!track) return;
+  var items=Array.prototype.slice.call(track.children);
+  if(items.length<2) return;
+  var firstClone=items[0].cloneNode(true);
+  var lastClone=items[items.length-1].cloneNode(true);
+  track.appendChild(firstClone);
+  track.insertBefore(lastClone, items[0]);
+  function w(){ return track.clientWidth; }
+  track.scrollLeft=w();
+  var timer;
+  track.addEventListener('scroll', function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      var max=track.scrollWidth-w();
+      if(track.scrollLeft>=max-2){ track.scrollLeft=w(); }
+      else if(track.scrollLeft<=2){ track.scrollLeft=max-w(); }
+    },120);
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
