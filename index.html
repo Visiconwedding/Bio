@@ -293,25 +293,35 @@
 <!-- atualizacao 30dez -->
 <script>
 (function(){
-  var track=document.querySelector('.testimonial-track');
-  if(!track) return;
-  var items=Array.prototype.slice.call(track.children);
-  if(items.length<2) return;
-  var firstClone=items[0].cloneNode(true);
-  var lastClone=items[items.length-1].cloneNode(true);
-  track.appendChild(firstClone);
-  track.insertBefore(lastClone, items[0]);
-  function w(){ return track.clientWidth; }
-  track.scrollLeft=w();
-  var timer;
-  track.addEventListener('scroll', function(){
-    clearTimeout(timer);
-    timer=setTimeout(function(){
-      var max=track.scrollWidth-w();
-      if(track.scrollLeft>=max-2){ track.scrollLeft=w(); }
-      else if(track.scrollLeft<=2){ track.scrollLeft=max-w(); }
-    },120);
-  },{passive:true});
+  function loopTrack(track, itemSel){
+    if(!track) return;
+    var items=Array.prototype.slice.call(track.children);
+    if(items.length<2) return;
+    items.forEach(function(it){ track.appendChild(it.cloneNode(true)); });
+    items.slice().reverse().forEach(function(it){ track.insertBefore(it.cloneNode(true), track.firstChild); });
+    function setWidth(){
+      var a=track.children[items.length], b=track.children[items.length*2];
+      return b.offsetLeft-a.offsetLeft;
+    }
+    function start(){ track.scrollLeft=setWidth(); }
+    start();
+    var timer=null, jumping=false;
+    function fix(){
+      if(jumping) return;
+      var sw=setWidth();
+      if(track.scrollLeft < sw*0.5){ jumping=true; track.scrollLeft+=sw; jumping=false; }
+      else if(track.scrollLeft > sw*1.5){ jumping=true; track.scrollLeft-=sw; jumping=false; }
+    }
+    track.addEventListener('scroll', function(){
+      if(jumping) return;
+      clearTimeout(timer);
+      timer=setTimeout(fix, 90);
+    },{passive:true});
+    if('onscrollend' in window){ track.addEventListener('scrollend', fix); }
+    window.addEventListener('resize', start);
+  }
+  loopTrack(document.querySelector('.testimonial-track'));
+  loopTrack(document.querySelector('.gallery-grid'));
 })();
 </script>
 </body>
